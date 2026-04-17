@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Password Cracker</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <h1>Password Cracker</h1>
+
+    <div class="input-box">
+        <input id="password" type="password" placeholder="Enter password">
+        <span class="toggle" onclick="togglePassword()">👁️</span>
+    </div>
+
+    <br>
+
+    <button onclick="crack()">Start Crack</button>
+
+    <div id="output"></div>
+    <h3 id="time"></h3>
+
+    <script>
+
+        let chars = "abcdefghijklmnopqrstuvwxyz1234567890";
+
+        function randomChar() {
+            return chars[Math.floor(Math.random() * chars.length)];
+        }
+
+        function togglePassword() {
+            let input = document.getElementById("password");
+
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+        }
+
+        function crack() {
+
+            let pass = document.getElementById("password").value;
+            let output = document.getElementById("output");
+            let start = Date.now();
+
+            let result = "";
+            let i = 0;
+
+            function step() {
+
+                if (i < pass.length) {
+
+                    let target = pass[i];
+                    let attempt = "";
+
+                    let interval = setInterval(() => {
+
+                        attempt = randomChar();
+                        output.innerText = result + attempt;
+
+                        if (attempt === target) {
+                            clearInterval(interval);
+                            result += target;
+                            i++;
+                            step();
+                        }
+
+                    }, 30);
+
+                } else {
+                    let end = Date.now();
+                    document.getElementById("time").innerText =
+                        "Cracked in " + ((end - start) / 1000).toFixed(2) + " sec";
+                }
+
+            }
+
+            step();
+        }
+
+    </script>
+
+</body>
+
+</html>
